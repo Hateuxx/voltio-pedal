@@ -1,0 +1,45 @@
+/* =========================================================
+   Impresión de reportes ("Imprimir / PDF")
+   ========================================================= */
+@media print {
+  @page {
+    size: A4;
+    margin: 12mm;
+    @bottom-right { content: "Página " counter(page) " de " counter(pages); font-size: 8pt; color: #666; }
+  }
+
+  * { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  body { background: #fff !important; font-size: 10pt; color: #000; }
+  main.container { max-width: 100% !important; width: 100% !important; padding: 0 !important; }
+
+  /* Cabecera del reporte (la muestra ReportesPage solo al imprimir) */
+  .cabecera-impresion { justify-content: space-between; align-items: flex-start; margin-bottom: 18px; font-size: 9pt; }
+  .cabecera-marca { font-size: 22pt; color: #0b3c5d; line-height: 1.1; margin-bottom: 4px; }
+  .cabecera-caja { border: 1.5px solid #0b3c5d; border-radius: 10px; padding: 8px 14px; text-align: center; min-width: 230px; }
+  .cabecera-titulo { font-weight: 700; font-size: 12pt; margin-bottom: 4px; }
+
+  /* En papel el ancho es menor a 768 px y las columnas de Bootstrap se apilarían */
+  .row > .col-md-3 { flex: 0 0 auto; width: 25%; }
+  .row > .col-md-4,
+  .row > .col-lg-4 { flex: 0 0 auto; width: 33.3333%; }
+  .row > .col-lg-5 { flex: 0 0 auto; width: 41.6667%; }
+  .row > .col-lg-7 { flex: 0 0 auto; width: 58.3333%; }
+
+  /* Tarjetas de resumen */
+  .card { border: 1px solid #0b3c5d; border-radius: 10px; break-inside: avoid; }
+  .card-body { padding: 6px 8px; }
+  .card .fs-4 { font-size: 13pt !important; }
+  .card .small { font-size: 7.5pt; }
+
+  /* Tablas */
+  .table { font-size: 8pt; }
+  .table > thead > tr > th { background: #0b3c5d !important; color: #fff !important; border-color: #0b3c5d; }
+  .table > :not(caption) > * > * { padding: 3px 5px; }
+  thead { display: table-header-group; }
+  tfoot { display: table-footer-group; }
+  tr { break-inside: avoid; }
+  h6 { color: #0b3c5d; font-weight: 700; border-bottom: 1px solid #0b3c5d; padding-bottom: 2px; break-after: avoid; }
+
+  /* El rango de fechas ya aparece en la cabecera */
+  .cuerpo-reporte > p.text-muted:first-child { display: none; }
+}

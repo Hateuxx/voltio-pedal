@@ -101,6 +101,8 @@ Si el backend arrancó correctamente, recibirás esta respuesta:
 
 ### Abrir la documentación interactiva (Swagger)
 La interfaz interactiva con todos los endpoints de la API está disponible en:
+
+
 👉 **http://localhost:8080/swagger-ui/index.html**
 
 ### Iniciar sesión como administrador

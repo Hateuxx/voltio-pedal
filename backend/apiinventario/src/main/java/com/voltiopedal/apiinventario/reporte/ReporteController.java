@@ -47,4 +47,21 @@ public class ReporteController {
             @RequestParam(required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate hasta) {
         return reporteService.servicios(desde, hasta);
     }
+
+    /* Stock por rango: inicial, entradas, salidas, final, mínimo, estado y descuadre (por defecto, el mes actual) */
+    @GetMapping("/stock")
+    public ReporteResponses.Stock stock(
+            @RequestParam(required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate desde,
+            @RequestParam(required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate hasta) {
+        return reporteService.stock(desde, hasta);
+    }
+
+    /* Máximos, mínimos y promedios de los movimientos (por defecto, últimos 30 días); tipo opcional */
+    @GetMapping("/movimientos/resumen")
+    public ReporteResponses.ResumenMovimientos resumenMovimientos(
+            @RequestParam(required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate desde,
+            @RequestParam(required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate hasta,
+            @RequestParam(required = false) TipoMovimiento tipo) {
+        return reporteService.resumenMovimientos(desde, hasta, tipo);
+    }
 }
