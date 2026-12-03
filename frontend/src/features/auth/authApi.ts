@@ -25,3 +25,32 @@ export function login(datos: LoginRequest) {
         body: JSON.stringify(datos)
     })
 }
+
+/* Espejo de PreguntaResponse.java */
+export interface PreguntaResponse {
+    pregunta: string
+}
+
+/* Paso 1 de recuperar contraseña: devuelve la pregunta de seguridad (público) */
+export function obtenerPregunta(datos: Pick<LoginRequest, 'tipoDocumento' | 'numeroDocumento'>) {
+    return api<PreguntaResponse>('/api/auth/recuperar/pregunta', {
+        method: 'POST',
+        body: JSON.stringify(datos)
+    })
+}
+
+/* Espejo de RestablecerRequest.java */
+export interface RestablecerRequest {
+    tipoDocumento: LoginRequest['tipoDocumento']
+    numeroDocumento: string
+    respuestaSeguridad: string
+    nuevaContrasena: string
+}
+
+/* Paso 2: restablece la contraseña (el backend responde 204, sin cuerpo) */
+export function restablecerContrasena(datos: RestablecerRequest) {
+    return api<void>('/api/auth/recuperar/restablecer', {
+        method: 'POST',
+        body: JSON.stringify(datos)
+    })
+}

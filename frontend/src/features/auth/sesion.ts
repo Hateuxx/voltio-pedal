@@ -5,6 +5,7 @@ const CLAVE_USUARIO = 'usuario'
 
 export interface UsuarioSesion {
     nombres: string
+    apellidos?: string
     rol: RolUsuario
 }
 
@@ -12,7 +13,7 @@ export function guardarSesion(respuesta: LoginResponse) {
     localStorage.setItem(CLAVE_TOKEN, respuesta.token)
     localStorage.setItem(
         CLAVE_USUARIO,
-        JSON.stringify({ nombres: respuesta.nombres, rol: respuesta.rol })
+        JSON.stringify({ nombres: respuesta.nombres, apellidos: respuesta.apellidos, rol: respuesta.rol })
     )
 }
 
