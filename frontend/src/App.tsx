@@ -1,5 +1,6 @@
 import { Navigate, Route, Routes } from 'react-router-dom'
 import LoginPage from './features/auth/LoginPage'
+import RecuperarContrasenaPage from './features/auth/RecuperarContrasenaPage'
 import InicioPage from './features/inicio/InicioPage'
 import ProveedoresPage from './features/proveedores/ProveedoresPage'
 import RutaProtegida from './features/auth/RutaProtegida'
@@ -28,6 +29,7 @@ function App() {
   return (
     <Routes>
       <Route path="/login" element={<LoginPage />} />
+      <Route path="/recuperar-contrasena" element={<RecuperarContrasenaPage />} />
 
       <Route element={<RutaProtegida><Layout /></RutaProtegida>}>
         <Route path="/inicio" element={<InicioPage />} />
