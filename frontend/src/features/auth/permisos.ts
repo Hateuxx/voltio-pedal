@@ -18,6 +18,7 @@ export const MENU: OpcionMenu[] = [
     { ruta: '/servicios', texto: 'Servicio técnico', roles: ['ADMINISTRADOR', 'OPERADOR_TIENDA', 'TECNICO'] },
     { ruta: '/reportes', texto: 'Reportes', roles: ['ADMINISTRADOR'] },
     { ruta: '/auditoria', texto: 'Auditoría', roles: ['ADMINISTRADOR'] },
+    { ruta: '/usuarios', texto: 'Usuarios', roles: ['ADMINISTRADOR'] },
 ]
 
 export function rolesDe(ruta: string): RolUsuario[] {
