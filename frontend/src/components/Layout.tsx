@@ -15,7 +15,7 @@ const GRUPOS: { titulo: string; rutas: string[] }[] = [
     { titulo: 'Catálogo', rutas: ['/proveedores', '/tipos-repuesto', '/mercaderia'] },
     { titulo: 'Almacén', rutas: ['/ingresos', '/conteos'] },
     { titulo: 'Ventas y servicio', rutas: ['/clientes', '/ventas', '/servicios'] },
-    { titulo: 'Administración', rutas: ['/reportes', '/auditoria'] },
+    { titulo: 'Administración', rutas: ['/reportes', '/auditoria', '/usuarios'] },
 ]
 
 function Layout() {

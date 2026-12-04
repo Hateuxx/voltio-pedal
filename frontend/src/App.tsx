@@ -24,6 +24,8 @@ import ServicioFormPage from './features/servicios/ServicioFormPage'
 import ServicioDetallePage from './features/servicios/ServicioDetallePage'
 import ReportesPage from './features/reportes/ReportesPage'
 import AuditoriaPage from './features/auditoria/AuditoriaPage'
+import UsuariosPage from './features/usuarios/UsuariosPage'
+import UsuarioFormPage from './features/usuarios/UsuarioFormPage'
 
 function App() {
   return (
@@ -55,6 +57,8 @@ function App() {
         <Route path="/servicios/:id" element={<RutaProtegida roles={rolesDe('/servicios')}><ServicioDetallePage /></RutaProtegida>} />
         <Route path="/reportes" element={<RutaProtegida roles={rolesDe('/reportes')}><ReportesPage /></RutaProtegida>} />
         <Route path="/auditoria" element={<RutaProtegida roles={rolesDe('/auditoria')}><AuditoriaPage /></RutaProtegida>} />
+        <Route path="/usuarios" element={<RutaProtegida roles={rolesDe('/usuarios')}><UsuariosPage /></RutaProtegida>} />
+        <Route path="/usuarios/nuevo" element={<RutaProtegida roles={['ADMINISTRADOR']}><UsuarioFormPage /></RutaProtegida>} />
       </Route>
 
       <Route path="*" element={<Navigate to="/inicio" replace />} />
